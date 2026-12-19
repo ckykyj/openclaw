@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>30초 구강 나이 테스트</title>
+<meta name="description" content="하루 6가지 습관만 눌러 보면 내 구강 나이가 몇 살인지 30초 만에 나와요.">
+<meta property="og:title" content="30초 구강 나이 테스트">
+<meta property="og:description" content="하루 6가지 습관만 눌러 보면 내 구강 나이가 몇 살인지 바로 나와요.">
+<meta name="theme-color" content="#E6F6F4">
+<style>
+/*
+  Three things this page could be:
+  1. Mint-aqua dental mirror & enamel tile card deck (fresh, clean, tactile tap)
+  2. Retro pixel arcade health meter (dark navy & neon)
+  3. Warm ivory clinic paper chart (classic medical form)
+  Chosen: Mint-aqua enamel card deck (#E6F6F4 ground, crisp white #FFFFFF 3D-bordered tiles,
+  deep teal #0D4A52 ink, mint #0FA98F & coral #FF6B5B accents). Fits a playful 30-second
+  oral-age quiz with zero ad feel.
+*/
+:root {
+  --bg: #E6F6F4;
+  --bg-accent: #D2EFEA;
+  --card: #FFFFFF;
+  --ink: #0D3B42;
+  --muted: #4C757B;
+  --teal: #0FA98F;
+  --teal-dark: #0A826E;
+  --coral: #FF6B5B;
+  --amber: #F59E0B;
+  --border: #C5E5E0;
+  --shadow: 0 10px 28px rgba(13, 59, 66, 0.08);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 20% 10%, #F3FCFA 0%, var(--bg) 55%, var(--bg-accent) 100%);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  width: 100%;
+  max-width: 460px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(13, 59, 66, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-right: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), #2DD4BF);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 26px;
+  padding: 26px 22px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.mascot {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+h1, h2, .age-num {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.intro-title {
+  font-size: 28px;
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.intro-sub {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22px;
+}
+
+.age-input-box {
+  background: #F4FBFA;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.age-input-box label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.age-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.step-btn:active { transform: translateY(2px); }
+
+.age-val {
+  font-family: 'Jua', sans-serif;
+  font-size: 22px;
+  min-width: 54px;
+  text-align: center;
+  color: var(--teal-dark);
+}
+
+.primary-btn {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 18px;
+  background: var(--teal);
+  color: #fff;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--teal-dark);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.primary-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--teal-dark);
+}
+
+.q-num {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: #E2F7F3;
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.q-title {
+  font-size: 22px;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.opt-btn {
+  width: 100%;
+  min-height: 54px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: #FAFEFD;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #D8ECE9;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.opt-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #D8ECE9;
+}
+
+.opt-btn.picked-good {
+  background: #E6FAF5;
+  border-color: var(--teal);
+  color: #075E50;
+}
+
+.opt-btn.picked-warn {
+  background: #FFF3F0;
+  border-color: var(--coral);
+  color: #9B2C22;
+}
+
+.feedback-box {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: #F2FAF8;
+  border: 1.5px solid var(--border);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  display: none;
+}
+
+.feedback-box.show { display: block; animation: pop 0.2s ease; }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #E2F7F3;
+  color: var(--teal-dark);
+  margin-bottom: 10px;
+}
+
+.age-hero {
+  text-align: center;
+  padding: 14px 0 18px;
+}
+
+.age-num {
+  font-size: 56px;
+  line-height: 1.05;
+  color: var(--teal-dark);
+}
+
+.age-diff {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.age-diff.younger { color: var(--teal-dark); }
+.age-diff.older { color: var(--coral); }
+
+.tip-box {
+  background: #F6FBFB;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin: 14px 0 18px;
+}
+
+.tip-box h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--teal-dark);
+}
+
+.tip-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ghost-btn {
+  min-height: 48px;
+  border-radius: 15px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ghost-btn:active { transform: translateY(2px); }
+
+.copied-toast {
+  text-align: center;
+  font-size: 13px;
+  color: var(--teal-dark);
+  font-weight: 700;
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+.stats-foot {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span id="progressText">준비</span>
+  </div>
+
+  <!-- START SCREEN -->
+  <section class="card" id="screenStart">
+    <div class="mascot" aria-hidden="true">
+      <svg width="86" height="86" viewBox="0 0 100 100">
+        <path d="M30 22 C18 22 14 34 16 48 C18 62 24 84 33 84 C39 84 42 66 50 66 C58 66 61 84 67 84 C76 84 82 62 84 48 C86 34 82 22 70 22 C61 22 56 27 50 27 C44 27 39 22 30 22 Z" fill="#FFFFFF" stroke="#0D3B42" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="38" cy="44" r="3.5" fill="#0D3B42"/>
+        <circle cx="62" cy="44" r="3.5" fill="#0D3B42"/>
+        <path d="M41 53 Q50 61 59 53" fill="none" stroke="#0FA98F" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="30" cy="50" r="4" fill="#FFD6D1"/>
+        <circle cx="70" cy="50" r="4" fill="#FFD6D1"/>
+      </svg>
+    </div>
+    <h1 class="intro-title">내 구강 나이, 몇 살일까?</h1>
+    <p class="intro-sub">하루 6가지 습관만 눌러 보면<br>내 치아가 실제 나이보다 젊은지 바로 나와요.</p>
+
+    <div class="age-input-box">
+      <label>지금 내 나이</label>
+      <div class="age-stepper">
+        <button class="step-btn" type="button" id="ageMinus" aria-label="나이 줄이기">-</button>
+        <span class="age-val" id="ageDisplay">35세</span>
+        <button class="step-btn" type="button" id="agePlus" aria-label="나이 늘리기">+</button>
+      </div>
+    </div>
+
+    <button class="primary-btn" type="button" id="startBtn">30초 테스트 시작하기</button>
+    <div class="stats-foot" id="lastRecord"></div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section class="card hidden" id="screenQuiz">
+    <span class="q-num" id="qNum">Q1 / 6</span>
+    <h2 class="q-title" id="qTitle"></h2>
+    <div class="options" id="qOptions"></div>
+    <div class="feedback-box" id="qFeedback"></div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section class="card hidden" id="screenResult">
+    <div style="text-align:center;">
+      <span class="result-badge" id="rBadge"></span>
+    </div>
+    <div class="age-hero">
+      <div class="age-num" id="rAge"></div>
+      <div class="age-diff" id="rDiff"></div>
+    </div>
+    <div class="tip-box">
+      <h3 id="rTipTitle"></h3>
+      <p id="rTipBody"></p>
+    </div>
+    <div class="btn-row">
+      <button class="ghost-btn" type="button" id="retryBtn">다시 하기</button>
+      <button class="primary-btn" style="min-height:48px;font-size:16px;" type="button" id="shareBtn">결과 복사하기</button>
+    </div>
+    <div class="copied-toast" id="copiedToast"></div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "양치 끝나자마자 칫솔 뚜껑, 씌우시나요?",
+    opts: [
+      { text: "네, 먼지 묻을까 봐 바로 닫아둬요", delta: +3, good: false, fb: "젖은 칫솔에 뚜껑을 바로 닫으면 세균이 번식하기 쉬워요. 물기를 털어 세워 말리는 편이 훨씬 깨끗합니다." },
+      { text: "물기 탁탁 털어서 세워 말려요", delta: -2, good: true, fb: "정석이에요! 칫솔은 바람 잘 통하는 곳에 세워 말릴수록 위생적입니다." }
+    ]
+  },
+  {
+    q: "치실이나 치간칫솔은 얼마나 자주 쓰세요?",
+    opts: [
+      { text: "거의 매일 밤 챙겨 써요", delta: -4, good: true, fb: "칫솔만으론 치아 사이 40%가 남아요. 매일 치실 쓰는 습관만으로 구강 나이가 확 내려갑니다!" },
+      { text: "고기 먹거나 꼈을 때만 가끔요", delta: +1, good: false, fb: "음식물이 안 껴도 잇몸선 플라크는 매일 쌓여요. 잠들기 전 딱 1분만 투자해 보세요." },
+      { text: "거의 안 써요", delta: +4, good: false, fb: "치아 사이 충치와 잇몸 출혈 대부분이 여기서 시작돼요. 오늘 밤부터 앞니 2개만 먼저 해 보세요." }
+    ]
+  },
+  {
+    q: "칫솔은 보통 언제 새 걸로 바꾸세요?",
+    opts: [
+      { text: "2~3개월마다 날짜 맞춰 바꿔요", delta: -2, good: true, fb: "딱 좋아요! 칫솔모 탄력이 살아 있어야 플라크가 제대로 닦입니다." },
+      { text: "솔이 확 벌어지면 그때 바꿔요", delta: +2, good: false, fb: "모가 눈에 띄게 벌어졌다면 이미 몇 주 전부터 세정력이 떨어진 상태예요." },
+      { text: "언제 바꿨는지 기억이 잘 안 나요", delta: +4, good: false, fb: "오늘 욕실 칫솔모부터 한번 보세요! 3개월 지난 칫솔은 잇몸만 자극하기 쉽습니다." }
+    ]
+  },
+  {
+    q: "아침에 눈뜨자마자 뭐부터 하시나요?",
+    opts: [
+      { text: "물 한 모금 마시고 양치해요", delta: -1, good: true, fb: "밤새 건조해진 입안을 물로 먼저 적셔주면 가볍게 개운해져요." },
+      { text: "일어나자마자 양치부터 해요", delta: -2, good: true, fb: "밤사이 늘어난 입안 세균을 바로 씻어내는 깔끔한 루틴이에요." },
+      { text: "양치 전에 커피나 주스부터 마셔요", delta: +3, good: false, fb: "산성 음료를 먼저 마신 뒤 바로 양치하면 법랑질이 약해질 수 있어요. 물로 헹군 뒤 30분 후 양치가 안전합니다." }
+    ]
+  },
+  {
+    q: "치약 짠 칫솔에 물 묻혀서 거품 내시나요?",
+    opts: [
+      { text: "물 살짝 묻혀야 거품이 잘 나죠", delta: +2, good: false, fb: "물을 묻히면 치약 속 불소와 세정 성분이 묽어져 금방 헹구게 돼요." },
+      { text: "물 안 묻히고 마른 상태로 바로 닦아요", delta: -2, good: true, fb: "좋아요! 불소가 치아에 오래 머물러 충치 예방 효과가 훨씬 잘 유지됩니다." }
+    ]
+  },
+  {
+    q: "스케일링, 마지막으로 받으신 게 언제예요?",
+    opts: [
+      { text: "1년 안에 받았어요", delta: -3, good: true, fb: "건강보험 적용(연 1회)을 잘 챙기셨네요! 잇몸 관리의 기본이 탄탄합니다." },
+      { text: "1~2년쯤 된 것 같아요", delta: +2, good: false, fb: "칫솔질로 안 떨어지는 치석이 슬슬 단단해지는 시기예요." },
+      { text: "2년 넘었거나 기억 안 나요", delta: +5, good: false, fb: "치석이 오래 쌓이면 잇몸이 내려앉을 수 있어요. 올해 안에 한 번 가볍게 확인해 보세요." }
+    ]
+  }
+];
+
+let realAge = 35;
+let idx = 0;
+let deltaSum = 0;
+let worstTip = null;
+let locked = false;
+
+const $ = (id) => document.getElementById(id);
+
+function loadSaved() {
+  try {
+    const last = localStorage.getItem('oral_quiz_last_age');
+    const plays = localStorage.getItem('oral_quiz_plays');
+    if (last && plays) {
+      $('lastRecord').textContent = `지난 결과: 구강 나이 ${last}세 (총 ${plays}회 테스트)`;
+    }
+  } catch (e) {}
+}
+
+function updateAgeUI() {
+  $('ageDisplay').textContent = `${realAge}세`;
+}
+
+$('ageMinus').onclick = () => { if (realAge > 10) { realAge--; updateAgeUI(); } };
+$('agePlus').onclick = () => { if (realAge < 90) { realAge++; updateAgeUI(); } };
+
+$('startBtn').onclick = () => {
+  idx = 0;
+  deltaSum = 0;
+  worstTip = null;
+  locked = false;
+  $('screenStart').classList.add('hidden');
+  $('screenResult').classList.add('hidden');
+  $('screenQuiz').classList.remove('hidden');
+  renderQuestion();
+};
+
+function renderQuestion() {
+  const item = QUESTIONS[idx];
+  locked = false;
+  $('progressFill').style.width = `${Math.round((idx / QUESTIONS.length) * 100)}%`;
+  $('progressText').textContent = `${idx + 1} / ${QUESTIONS.length}`;
+  $('qNum').textContent = `Q${idx + 1} / ${QUESTIONS.length}`;
+  $('qTitle').textContent = item.q;
+  $('qFeedback').className = 'feedback-box';
+  $('qFeedback').textContent = '';
+
+  const box = $('qOptions');
+  box.innerHTML = '';
+  item.opts.forEach((opt) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn';
+    btn.textContent = opt.text;
+    btn.onclick = () => pickOption(btn, opt);
+    box.appendChild(btn);
+  });
+}
+
+function pickOption(btn, opt) {
+  if (locked) return;
+  locked = true;
+  btn.classList.add(opt.good ? 'picked-good' : 'picked-warn');
+  deltaSum += opt.delta;
+  if (!opt.good && (!worstTip || opt.delta > worstTip.delta)) {
+    worstTip = opt;
+  }
+
+  const fb = $('qFeedback');
+  fb.textContent = opt.fb;
+  fb.classList.add('show');
+
+  setTimeout(() => {
+    idx++;
+    if (idx < QUESTIONS.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 1350);
+}
+
+function showResult() {
+  $('progressFill').style.width = '100%';
+  $('progressText').textContent = '완료';
+  $('screenQuiz').classList.add('hidden');
+  $('screenResult').classList.remove('hidden');
+
+  const oralAge = Math.max(12, realAge + deltaSum);
+  const diff = oralAge - realAge;
+
+  $('rAge').textContent = `${oralAge}세`;
+  const diffEl = $('rDiff');
+  if (diff < 0) {
+    diffEl.textContent = `실제 나이보다 ${Math.abs(diff)}살 더 젊어요!`;
+    diffEl.className = 'age-diff younger';
+    $('rBadge').textContent = '✨ 구강 관리 우등생';
+  } else if (diff === 0) {
+    diffEl.textContent = `실제 나이와 딱 같아요`;
+    diffEl.className = 'age-diff younger';
+    $('rBadge').textContent = '🙂 무난한 보통 루틴';
+  } else {
+    diffEl.textContent = `실제 나이보다 ${diff}살 높게 나왔어요`;
+    diffEl.className = 'age-diff older';
+    $('rBadge').textContent = '🪥 오늘부터 루틴 교정 추천';
+  }
+
+  if (worstTip) {
+    $('rTipTitle').textContent = '오늘 딱 1가지만 바꾼다면?';
+    $('rTipBody').textContent = worstTip.fb;
+  } else {
+    $('rTipTitle').textContent = '지금 루틴 그대로 쭉 가세요!';
+    $('rTipBody').textContent = '칫솔 건조, 치실, 불소 치약, 정기 스케일링까지 핵심을 전부 지키고 계세요. 지금 습관이 10년 뒤 치아를 지켜줍니다.';
+  }
+
+  try {
+    localStorage.setItem('oral_quiz_last_age', String(oralAge));
+    const prev = parseInt(localStorage.getItem('oral_quiz_plays') || '0', 10);
+    localStorage.setItem('oral_quiz_plays', String(prev + 1));
+  } catch (e) {}
+
+  $('shareBtn').onclick = () => {
+    const line = diff < 0
+      ? `🦷 내 구강 나이는 ${oralAge}세! (실제보다 ${Math.abs(diff)}살 젊음)`
+      : `🦷 내 구강 나이는 ${oralAge}세! 오늘부터 습관 1개만 바꿔봐야겠어요`;
+    const box = $('copiedToast');
+    box.style.userSelect = 'text';
+    box.style.webkitUserSelect = 'text';
+
+    const showManual = (msg) => {
+      box.textContent = msg ? `${msg} 길게 눌러 복사하세요: ${line}` : `길게 눌러 복사하세요: ${line}`;
+    };
+
+    // 일반 웹 브라우저에서는 클립보드 API를 먼저 시도하고, 막혀 있으면 길게 눌러 복사 안내로 넘어간다.
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(line).then(() => {
+        box.textContent = '결과 문구가 복사됐어요! 친구에게 붙여 보세요.';
+      }).catch(() => {
+        showManual('자동 복사가 막혀 있어요.');
+      });
+    } else {
+      showManual('');
+    }
+  };
+}
+
+$('retryBtn').onclick = () => {
+  $('copiedToast').textContent = '';
+  $('screenResult').classList.add('hidden');
+  $('screenStart').classList.remove('hidden');
+  $('progressFill').style.width = '0%';
+  $('progressText').textContent = '준비';
+  loadSaved();
+};
+
+loadSaved();
+updateAgeUI();
+</script>
+</body>
+</html>
