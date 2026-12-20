@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈 전 3분 — 우리 가게 손익분기 계산기</title>
+<meta name="description" content="임대료·인건비·원가율만 넣으면 본전 매출과 하루 필요 손님 수가 바로 나옵니다. 무료 계산기.">
+<style>
+  :root { --ink:#1b2430; --muted:#5b6674; --line:#dde3ea; --bg:#f6f8fa; --card:#ffffff; --teal:#0f766e; --teal-soft:#e6f4f1; --amber:#b45309; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height:1.5; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px calc(40px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 24px; line-height:1.3; margin: 8px 0 6px; letter-spacing:-0.02em; }
+  .lead { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 16px; margin: 0 0 12px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .field { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin-bottom: 12px; }
+  input[type=number] { width: 100%; min-height: 46px; font-size: 17px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); text-align: right; font-family: inherit; }
+  input[type=number]:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+  .unit { font-size: 13px; color: var(--muted); padding-bottom: 12px; min-width: 22px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
+  .result { background: var(--teal-soft); border: 1px solid #c5e5df; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; }
+  .result .big { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; color: var(--teal); line-height:1.15; }
+  .result .label { font-size: 13px; color: #285c56; margin-bottom: 2px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .mini { background: rgba(255,255,255,.72); border-radius: 12px; padding: 10px 12px; }
+  .mini .k { font-size: 12px; color:#3b625d; }
+  .mini .v { font-size: 18px; font-weight: 700; letter-spacing:-0.02em; }
+  .rows { display:grid; gap:8px; }
+  .row { display:flex; justify-content:space-between; gap: 12px; font-size: 14px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row b { font-weight: 700; white-space: nowrap; }
+  .note { font-size: 12px; color: var(--muted); }
+  .warn { color: var(--amber); font-size: 13px; font-weight: 600; margin-top: 8px; display: none; }
+  ul.check { list-style:none; padding:0; margin:0; display:grid; gap:6px; }
+  ul.check li { font-size: 13.5px; color: #3c4753; padding-left: 22px; position: relative; }
+  ul.check li::before { content:"✓"; position:absolute; left:0; top:0; color: var(--teal); font-weight:700; }
+  .cta { display:block; text-align:center; text-decoration:none; background: var(--teal); color:#fff; font-weight:700; font-size:16px; min-height:52px; line-height:52px; border-radius:14px; margin-top: 6px; }
+  .cta:active { opacity:.85; }
+  footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--teal); }
+  @media (min-width: 640px) { main { max-width: 640px; } h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>오픈 전 3분,<br>우리 가게 손익분기 계산기</h1>
+  <p class="lead">임대료·인건비·원가율만 넣으면 <b>본전 매출</b>과 <b>하루에 필요한 손님 수</b>가 바로 나옵니다.</p>
+
+  <div class="card">
+    <h2>숫자 넣기</h2>
+    <div class="field">
+      <div><label for="rent">임대료 (월세, 관리비 포함)</label><input id="rent" type="number" inputmode="numeric" value="1500000" min="0" step="10000"></div><span class="unit">원</span>
+    </div>
+    <div class="field">
+      <div><label for="labor">인건비 (급여 + 4대보험 사업주 부담)</label><input id="labor" type="number" inputmode="numeric" value="0" min="0" step="10000"></div><span class="unit">원</span>
+    </div>
+    <div class="field">
+      <div><label for="other">공과금·기타 고정비 (전기·가스·수도·광고 등)</label><input id="other" type="number" inputmode="numeric" value="450000" min="0" step="10000"></div><span class="unit">원</span>
+    </div>
+    <div class="field">
+      <div><label for="cost">재료·상품 원가율</label><input id="cost" type="number" inputmode="decimal" value="35" min="0" max="100" step="0.5"></div><span class="unit">%</span>
+    </div>
+    <div class="field">
+      <div><label for="fee">카드·배달앱 수수료율</label><input id="fee" type="number" inputmode="decimal" value="2" min="0" max="30" step="0.1"></div><span class="unit">%</span>
+    </div>
+    <div class="field">
+      <div><label for="ticket">평균 객단가 (손님 1명 결제액)</label><input id="ticket" type="number" inputmode="numeric" value="9000" min="0" step="500"></div><span class="unit">원</span>
+    </div>
+    <div class="field">
+      <div><label for="days">월 영업일수</label><input id="days" type="number" inputmode="numeric" value="26" min="1" max="31" step="1"></div><span class="unit">일</span>
+    </div>
+    <div class="field">
+      <div><label for="goal">목표 월 순이익 (사장님 급여)</label><input id="goal" type="number" inputmode="numeric" value="2500000" min="0" step="100000"></div><span class="unit">원</span>
+    </div>
+    <p class="hint">계산은 이 기기 브라우저 안에서만 이루어집니다. 입력값은 서버로 전송되거나 저장되지 않습니다.</p>
+  </div>
+
+  <div class="result" aria-live="polite">
+    <div class="label">손익분기 월매출 (이만큼 팔면 본전)</div>
+    <div class="big" id="bepMonth">3,095,238원</div>
+    <div class="grid2">
+      <div class="mini"><div class="k">하루 본전 매출</div><div class="v" id="bepDay">119,048원</div></div>
+      <div class="mini"><div class="k">하루 필요 손님</div><div class="v" id="bepGuests">14명</div></div>
+    </div>
+    <div class="grid2">
+      <div class="mini"><div class="k">목표 이익 월매출</div><div class="v" id="goalMonth">7,063,492원</div></div>
+      <div class="mini"><div class="k">목표 하루 손님</div><div class="v" id="goalGuests">31명</div></div>
+    </div>
+    <div class="warn" id="warn">원가율과 수수료율의 합이 100%를 넘어 팔수록 손해입니다. 원가율부터 다시 점검하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>계산 근거</h2>
+    <div class="rows">
+      <div class="row"><span>월 고정비 합계</span><b id="fixedSum">1,950,000원</b></div>
+      <div class="row"><span>공헌이익률 (매출 100원 중 남는 몫)</span><b id="cmr">63.0%</b></div>
+      <div class="row"><span>하루 손님 1명당 남는 돈</span><b id="marginPerGuest">5,670원</b></div>
+      <div class="row"><span>목표 이익까지 필요한 하루 손님</span><b id="extra">31명</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>오픈 전 꼭 확인할 것</h2>
+    <ul class="check">
+      <li>인건비에 4대보험 사업주 부담분·퇴직금 충당을 넣었나요?</li>
+      <li> 폐기·손실을 고려해 원가율에 3~5%p 여유를 두었나요?</li>
+      <li>대출이자·감가상각·구독료를 월 금액으로 환산해 넣었나요?</li>
+      <li>세금(부가세·소득세)은 별도라는 점을 알고 있나요?</li>
+      <li>하루 필요 손님 수가 실제 동선·시간당 손님 수로 가능한 수준인가요?</li>
+    </ul>
+  </div>
+
+  <a class="cta" href="https://www.latpeed.com/products/QtlmX" rel="noopener">정밀 시트 + 체크리스트 25 (14,900원) 보기</a>
+
+  <footer>
+    <p>이 계산기는 창업 준비와 비용 구조 점검을 위한 <b>참고용 무료 도구</b>입니다. 수익이나 창업 성과를 보장하지 않으며, 세무·법률·회계 자문이 아닙니다. 입력값은 브라우저에서만 계산됩니다.</p>
+  </footer>
+</main>
+<script>
+(function(){
+  var ids = ["rent","labor","other","cost","fee","ticket","days","goal"];
+  var el = {};
+  ids.forEach(function(id){ el[id] = document.getElementById(id); });
+  function num(id){ var v = parseFloat(el[id].value); return isFinite(v) && v > 0 ? v : 0; }
+  function won(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function calc(){
+    var fixed = num("rent") + num("labor") + num("other");
+    var varRate = Math.min(num("cost") + num("fee"), 100);
+    var cmr = 1 - varRate / 100;
+    var days = Math.max(1, num("days") || 26);
+    var ticket = num("ticket");
+    document.getElementById("fixedSum").textContent = won(fixed);
+    var warn = document.getElementById("warn");
+    if (cmr <= 0.0001) {
+      warn.style.display = "block";
+      ["bepMonth","bepDay","bepGuests","goalMonth","goalGuests"].forEach(function(i){ document.getElementById(i).textContent = "—"; });
+      document.getElementById("cmr").textContent = "0% 이하";
+      document.getElementById("marginPerGuest").textContent = "—";
+      document.getElementById("extra").textContent = "—";
+      return;
+    }
+    warn.style.display = "none";
+    var bepMonth = fixed / cmr;
+    var bepDay = bepMonth / days;
+    var bepGuests = ticket > 0 ? Math.ceil(bepDay / ticket) : 0;
+    var goalMonth = (fixed + num("goal")) / cmr;
+    var goalDay = goalMonth / days;
+    var goalGuests = ticket > 0 ? Math.ceil(goalDay / ticket) : 0;
+    document.getElementById("bepMonth").textContent = won(bepMonth);
+    document.getElementById("bepDay").textContent = won(bepDay);
+    document.getElementById("bepGuests").textContent = bepGuests + "명";
+    document.getElementById("goalMonth").textContent = won(goalMonth);
+    document.getElementById("goalGuests").textContent = goalGuests + "명";
+    document.getElementById("cmr").textContent = (cmr * 100).toFixed(1) + "%";
+    document.getElementById("marginPerGuest").textContent = won(ticket * cmr);
+    document.getElementById("extra").textContent = goalGuests + "명";
+  }
+  ids.forEach(function(id){ el[id].addEventListener("input", calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
