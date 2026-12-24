@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow">
-<title>치과 GEO·AI검색 진단 &amp; 수정 패키지 | 290,000원 · 48시간 납품</title>
-<meta name="description" content="네이버 리뷰가 400개가 넘어도 ChatGPT·Claude·Perplexity가 우리 치과를 빼먹는 4가지 이유를 공개 데이터로 점검하고, robots.txt·sitemap.xml·Dentist 구조화 데이터·홈페이지 제작사 수정 요청서·네이버 스마트플레이스 30개 키워드·구글 비즈니스 프로필 키트까지 48시간 안에 납품합니다.">
-<meta property="og:title" content="치과 GEO·AI검색 진단 &amp; 수정 패키지 (290,000원)">
-<meta property="og:description" content="AI가 우리 치과를 빼먹는 건 진료 실력이 아니라 공개 정보의 구멍 때문입니다. 점검 리포트 + 바로 붙여 넣는 수정 파일 5종, 48시간 납품.">
+<title>치과 GEO·AI검색 진단 2단 패키지 | 99,000원 진단 리포트 · 290,000원 수정 패키지</title>
+<meta name="description" content="ChatGPT·Claude·Perplexity 3종 노출 점검과 4영역 22항목 체크리스트를 24시간 안에 받는 99,000원 진단 리포트, robots.txt·sitemap.xml·Dentist 구조화 데이터·홈페이지 제작사 수정 요청서·네이버 스마트플레이스 30개 키워드·구글 비즈니스 프로필 키트까지 48시간 안에 받는 290,000원 수정 패키지. 14일 내 업그레이드 시 99,000원 전액 차감. 검색 노출·예약·매출은 보장하지 않습니다.">
+<meta property="og:title" content="치과 GEO·AI검색 2단 패키지 — 99,000원 진단 · 290,000원 수정 패키지">
+<meta property="og:description" content="AI가 우리 치과를 빼먹는 건 진료 실력이 아니라 공개 정보의 구멍 때문입니다. 99,000원 진단 리포트로 먼저 확인하고, 290,000원 수정 패키지로 바로 붙여 넣는 수정 파일 5종을 받으세요. 14일 내 업그레이드 시 99,000원 전액 차감.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#0d3b36">
@@ -205,6 +205,40 @@
   .chip.on{background:var(--accent-soft);border-color:#c5e3da;color:var(--accent)}
   .kw-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12.5px;color:var(--ink-3)}
 
+  /* ---------- pricing (2-tier) ---------- */
+  .tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+  @media (max-width:860px){ .tier-grid{grid-template-columns:1fr} }
+  .tier-card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 24px;box-shadow:0 1px 2px rgba(16,42,37,.03)}
+  .tier-card.recommended{border:2px solid var(--accent);box-shadow:var(--shadow)}
+  .tier-badge{position:absolute;right:20px;top:-13px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;padding:4px 12px;border-radius:999px}
+  .tier-label{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px;align-self:flex-start}
+  .tier-name{margin-top:12px;font-size:20px}
+  .tier-price{font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.03em;margin-top:10px;line-height:1.15}
+  .tier-sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+  .tier-block{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)}
+  .tier-block > b{display:block;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+  .tier-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  .tier-list li{position:relative;padding-left:22px;font-size:13.5px;color:var(--ink-2)}
+  .tier-list li::before{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:800;line-height:16px;text-align:center}
+  .tier-list.yes li::before{content:"✓";background:var(--accent-soft);color:var(--accent)}
+  .tier-list.no li::before{content:"✕";background:var(--warn-soft);color:var(--warn)}
+  .tier-list.no li{color:var(--ink-3)}
+  .tier-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 16px;padding:12px 14px;background:#f4f8f6;border-radius:10px;font-size:13px;color:var(--ink-2)}
+  .tier-meta b{color:var(--ink-3);font-weight:700;margin-right:4px}
+  .tier-card .btn{margin-top:auto;width:100%}
+  .tier-upgrade{margin:12px 0 0;font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.45}
+  .upgrade-banner{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:18px 20px;border-radius:16px;background:#fdf3d8;border:1px solid #eedc9f;color:#5d4300}
+  .upgrade-banner .upgrade-icon{flex:none;width:34px;height:34px;border-radius:50%;background:#9a6a00;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800;line-height:1}
+  .upgrade-banner b{font-size:15px;display:block}
+  .upgrade-banner p{margin:4px 0 0;font-size:13.5px;line-height:1.55}
+  .td-yes{color:var(--accent);font-weight:650}
+  .td-no{color:var(--ink-3);font-weight:600}
+  .mini-tier{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line-2)}
+  .mini-tier:last-of-type{border-bottom:0;padding-bottom:4px;margin-bottom:8px}
+  .price-card .mini-tier .amount{font-size:clamp(28px,3.4vw,34px);margin:4px 0 2px}
+  .price-card .mini-tier .sub{margin-bottom:0}
+  .tier-badge-inline{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--accent);padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+
   /* ---------- table ---------- */
   .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
   table{width:100%;border-collapse:collapse;min-width:620px;font-size:14px}
@@ -299,14 +333,15 @@
 
 <header class="site">
   <div class="wrap site-inner">
-    <a class="brand" href="#top"><span class="brand-mark">GEO</span>치과 GEO 수정 패키지</a>
+    <a class="brand" href="#top"><span class="brand-mark">GEO</span>치과 GEO·AI검색 진단</a>
     <nav class="top" aria-label="주요 섹션">
       <a href="#problems">4가지 원인</a>
+      <a href="#pricing">2단 구성</a>
       <a href="#included">포함 구성</a>
       <a href="#case">점검 사례</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="nav-cta" href="#apply" data-apply>290,000원 신청·문의</a>
+    <a class="nav-cta" href="#apply" data-apply>99,000원~ 신청·문의</a>
   </div>
 </header>
 
@@ -316,20 +351,20 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow"><span class="dot"></span>현직 치과 원장 기획 · 1회성 단일 패키지</span>
+        <span class="eyebrow"><span class="dot"></span>현직 치과 원장 기획 · 99,000원 진단 → 290,000원 수정 패키지</span>
         <h1>네이버 리뷰 400개가 넘어도<br><span class="sub">ChatGPT·Claude·Perplexity가<br>우리 치과를 빼먹는 진짜 4가지</span></h1>
         <p class="lead">
           원인은 진료 실력이 아니라, <strong>AI가 읽는 공개 정보의 구멍</strong>입니다.
           <code class="inline">robots.txt</code>·심평원 진료과목·구글 지도·홈페이지 구조화 데이터를 공개 데이터로 실측해,
-          <strong>점검 리포트와 바로 붙여 넣는 수정 파일 5종</strong>을 48시간 안에 납품합니다.
+          먼저 <strong>99,000원 진단 리포트</strong>로 우리 치과의 구멍을 확인하고, 필요하면 <strong>290,000원 수정 패키지</strong>로 바로 붙여 넣는 수정 파일 5종을 받아보세요.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#apply" data-apply>290,000원 신청·문의 남기기</a>
-          <a class="btn btn-ghost" href="#included">포함 구성 먼저 보기</a>
+          <a class="btn btn-primary" href="#apply" data-apply>99,000원 진단 신청·문의</a>
+          <a class="btn btn-ghost" href="#pricing">2단 요금 비교 보기</a>
         </div>
         <div class="trust-row">
           <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0f7a69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1회 결제 · 구독 없음</span>
-          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0f7a69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>48시간 이내 납품</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0f7a69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>진단 24시간 · 수정 패키지 48시간 납품</span>
           <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0f7a69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/></svg>순위·매출 보장 없음 · 공개 데이터 기반 실무 파일</span>
         </div>
       </div>
@@ -366,9 +401,117 @@
       <div class="stats" role="list">
         <div class="stat" role="listitem"><b>4영역</b><span>접근 · 구조 · 정합성 · 제3자 신호</span></div>
         <div class="stat" role="listitem"><b>22항목</b><span>공개 데이터 점검 체크리스트</span></div>
-        <div class="stat" role="listitem"><b>5종</b><span>리포트 + 바로 쓰는 수정 파일</span></div>
-        <div class="stat" role="listitem"><b>48시간</b><span>치환·납품 기준 (영업일)</span></div>
+        <div class="stat" role="listitem"><b>2단</b><span>99,000원 진단 → 290,000원 수정 패키지</span></div>
+        <div class="stat" role="listitem"><b>24~48시간</b><span>1단 24시간 · 2단 48시간 납품</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING (2-TIER) ================= -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot"></span>2단 구성 · 99,000원 진단 → 290,000원 수정 패키지</span>
+        <h2>먼저 진단만, 필요하면 수정까지</h2>
+        <p>1단은 <b>24시간 안에 받는 진단 리포트</b>, 2단은 1단 전체에 <b>바로 붙여 넣는 수정 파일 5종</b>을 더한 패키지입니다. 1단을 먼저 받고 <b>14일 안에 2단으로 올리면 99,000원을 전액 차감</b>해 차액 191,000원만 결제하시면 됩니다.</p>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card">
+          <span class="tier-label">1단 · STANDARD</span>
+          <h3 class="tier-name">치과 AI검색 노출 진단 리포트</h3>
+          <div class="tier-price">99,000원</div>
+          <div class="tier-sub">1회성 · 결제·신청 확인 후 24시간 이내 납품</div>
+
+          <div class="tier-block">
+            <b>포함 (딱 2종)</b>
+            <ul class="tier-list yes">
+              <li>ChatGPT · Claude · Perplexity 3종 실제 질의 노출 점검 리포트 <span class="muted">(지역·진료 키워드 5개 기준)</span></li>
+              <li>4영역 22항목 체크리스트(<code class="inline">robots.txt</code> · 심평원/굿닥/지도 일치 · 홈페이지 평문/FAQ · 구글 프로필) + 우선순위 3줄 요약</li>
+            </ul>
+          </div>
+          <div class="tier-block">
+            <b>포함하지 않는 것</b>
+            <ul class="tier-list no">
+              <li>수정 파일 제작, 제작사 요청서</li>
+              <li>스마트플레이스 30키워드 작성</li>
+              <li>계정 직접 수정</li>
+            </ul>
+          </div>
+          <div class="tier-meta">
+            <span><b>납기</b>24시간 내</span>
+            <span><b>수정</b>0회 (리포트 단순 오탈자만)</span>
+          </div>
+          <a class="btn btn-ghost" href="#apply" data-apply>99,000원 진단 신청·문의</a>
+          <p class="tier-upgrade">납품 후 <b>14일 내</b> 2단 업그레이드 시 <b>99,000원 전액 차감</b></p>
+        </article>
+
+        <article class="tier-card recommended">
+          <span class="tier-badge">추천</span>
+          <span class="tier-label">2단 · DELUXE</span>
+          <h3 class="tier-name">치과 GEO·AI검색 진단 &amp; 수정 패키지</h3>
+          <div class="tier-price">290,000원</div>
+          <div class="tier-sub">1회성 · 결제·신청 확인 후 48시간 이내 납품</div>
+
+          <div class="tier-block">
+            <b>포함 (1단 전체 + 수정 파일 5종)</b>
+            <ul class="tier-list yes">
+              <li>1단 전체 — AI 3종 노출 점검 리포트 + 4영역 22항목 진단</li>
+              <li><code class="inline">robots.txt</code> · <code class="inline">sitemap.xml</code> · <code class="inline">Dentist</code> JSON-LD 완성 파일</li>
+              <li>홈페이지 제작사 복붙 수정 요청서</li>
+              <li>네이버 스마트플레이스 키워드 30개 워크시트 &amp; 굿닥/심평원 정리 체크리스트</li>
+              <li>구글 비즈니스 프로필 공통 소개글 · 공개 Q&amp;A 10개 템플릿</li>
+            </ul>
+          </div>
+          <div class="tier-block">
+            <b>포함하지 않는 것</b>
+            <ul class="tier-list no">
+              <li>병원 계정 로그인 대행</li>
+              <li>유료 광고 집행</li>
+              <li>홈페이지 디자인·서버 직접 수정</li>
+            </ul>
+          </div>
+          <div class="tier-meta">
+            <span><b>납기</b>48시간 내</span>
+            <span><b>수정</b>1회 (문구·키워드 조정 한정, 납품 후 7일 이내)</span>
+          </div>
+          <a class="btn btn-primary" href="#apply" data-apply>290,000원 수정 패키지 신청·문의</a>
+          <p class="tier-upgrade">1단을 먼저 받았다면 <b>차액 191,000원</b>만 결제</p>
+        </article>
+      </div>
+
+      <div class="upgrade-banner" role="note">
+        <span class="upgrade-icon" aria-hidden="true">↻</span>
+        <div>
+          <b>14일 내 업그레이드 전액 차감</b>
+          <p>1단(99,000원) 납품 후 <b>14일 안에</b> 2단(290,000원)으로 업그레이드하시면 99,000원을 전액 차감하고 <b>차액 191,000원만</b> 결제합니다. 동일 치과 1곳 기준 1회 적용됩니다.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">구성</th>
+              <th scope="col">1단 STANDARD · 99,000원</th>
+              <th scope="col">2단 DELUXE · 290,000원 (추천)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>AI 3종 노출 점검 리포트 (키워드 5개)</td><td class="td-yes">포함</td><td class="td-yes">포함</td></tr>
+            <tr><td>4영역 22항목 체크리스트 + 우선순위 3줄</td><td class="td-yes">포함</td><td class="td-yes">포함</td></tr>
+            <tr><td><code class="inline">robots.txt</code> · <code class="inline">sitemap.xml</code> · <code class="inline">Dentist</code> JSON-LD 완성 파일</td><td class="td-no">제외</td><td class="td-yes">포함</td></tr>
+            <tr><td>홈페이지 제작사 복붙 수정 요청서</td><td class="td-no">제외</td><td class="td-yes">포함</td></tr>
+            <tr><td>네이버 스마트플레이스 30키워드 · 굿닥/심평원 체크리스트</td><td class="td-no">제외</td><td class="td-yes">포함</td></tr>
+            <tr><td>구글 프로필 공통 소개글 · 공개 Q&amp;A 10개 템플릿</td><td class="td-no">제외</td><td class="td-yes">포함</td></tr>
+            <tr><td>납기</td><td>24시간 내</td><td><b>48시간 내</b></td></tr>
+            <tr><td>수정</td><td>0회 (오탈자만)</td><td><b>1회</b> (문구·키워드 조정, 납품 후 7일 이내)</td></tr>
+            <tr><td>가격</td><td><b>99,000원</b></td><td><b>290,000원</b> (14일 내 업그레이드 시 99,000원 전액 차감)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">※ 본 상품은 검색 노출·예약 수·매출을 보장하지 않습니다. 계정 권한이 필요한 반영 작업은 원장님 또는 기존 홈페이지 제작사가 직접 진행할 수 있도록 완성 파일·요청서 형태로 납품합니다.</p>
     </div>
   </section>
 
@@ -440,15 +583,15 @@
   <section class="section" id="included">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow"><span class="dot"></span>단일 오퍼 · 290,000원</span>
-        <h2>한 번 결제로 받는 5가지 납품물</h2>
-        <p>진단에서 끝나지 않고, 홈페이지 제작사·직원에게 <b>그대로 전달할 수 있는 파일</b>까지 드립니다.</p>
+        <span class="eyebrow"><span class="dot"></span>2단 · DELUXE 290,000원</span>
+        <h2>2단에서 받는 5가지 납품물</h2>
+        <p>진단에서 끝나지 않고, 홈페이지 제작사·직원에게 <b>그대로 전달할 수 있는 파일</b>까지 드립니다. <b>1단(99,000원)</b>은 이 중 ①의 점검 리포트와 22항목 체크리스트만 먼저 받는 구성입니다.</p>
       </div>
 
       <div class="offer-bar">
         <div>
           <b>치과 GEO·AI검색 진단 &amp; 수정 패키지</b>
-          <span>1회성 · 구독 없음 · 결제 후 48시간 이내 납품</span>
+          <span>2단 · 1회성 · 구독 없음 · 결제 후 48시간 이내 납품</span>
         </div>
         <div class="price">290,000원</div>
       </div>
@@ -457,9 +600,9 @@
         <article class="card inc-card">
           <div class="inc-top"><span class="inc-no">01</span><h3>AI 3종 노출 점검 리포트</h3></div>
           <ul>
-            <li>ChatGPT · Claude · Perplexity에 같은 질문 8개를 넣은 결과 기록표</li>
+            <li>ChatGPT · Claude · Perplexity에 같은 질문 5개(지역·진료 키워드)를 넣은 결과 기록표</li>
             <li>질문 예: “○○역 치과 추천”, “○○동 야간진료 치과”, “○○동 임플란트 잘하는 곳”</li>
-            <li>4영역 22항목 체크리스트(양호 / 보완 / 미흡)와 우선순위 요약</li>
+            <li>4영역 22항목 체크리스트(양호 / 보완 / 미흡)와 우선순위 3줄 요약</li>
             <li>경쟁 치과 3~5곳 공개 정보 비교표</li>
           </ul>
           <span class="file-tag">PDF · MD 리포트</span>
@@ -514,7 +657,7 @@
           <ul>
             <li>4주 후 재점검 시트(같은 질문으로 전후 변화 기록)</li>
             <li>치과에 보내는 납품 안내문 템플릿</li>
-            <li>납품 후 치환 오류·오탈자 1회 무료 수정</li>
+            <li>납품 후 7일 이내 1회 수정(문구·키워드 조정 한정 · 치환 오류·오탈자 포함)</li>
           </ul>
           <span class="file-tag">재점검표 · 납품 메시지</span>
         </article>
@@ -707,6 +850,7 @@ Sitemap: https://www.example-dental.kr/sitemap.xml</pre>
             <li>대가성 후기·후기 대행을 <b>하지 않습니다</b></li>
             <li>환자 개인정보를 수집하지 않습니다</li>
             <li>로그인·관리자 계정 권한이 필요한 작업은 원장님·직원·제작사가 실행합니다 (요청서·체크리스트로 안내)</li>
+            <li>병원 계정 로그인 대행 · 유료 광고 집행 · 홈페이지 디자인·서버 직접 수정은 <b>하지 않습니다</b></li>
           </ul>
         </div>
       </div>
@@ -719,13 +863,13 @@ Sitemap: https://www.example-dental.kr/sitemap.xml</pre>
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow"><span class="dot"></span>진행 순서</span>
-        <h2>신청 후 48시간, 손이 가는 건 복붙뿐</h2>
+        <h2>신청 후 24~48시간, 손이 가는 건 복붙뿐</h2>
       </div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><h3>신청·문의</h3><p>아래 버튼으로 신청서를 남겨 주시면, 진행 절차와 결제 방법을 안내해 드립니다.</p></div>
+        <div class="step"><span class="n">1</span><h3>신청·문의</h3><p>아래 버튼으로 신청서를 남겨 주시면, 진행 절차와 결제 방법, 1단·2단 중 맞는 구성을 안내해 드립니다.</p></div>
         <div class="step"><span class="n">2</span><h3>기본 정보 6줄 회신</h3><p>치과명·주소·전화·대표원장 경력·주력 진료·진료시간을 양식에 맞춰 받습니다.</p></div>
-        <div class="step"><span class="n">3</span><h3>48시간 이내 납품</h3><p>점검 리포트와 수정 파일 5종을 한 폴더(ZIP)로 드립니다.</p></div>
-        <div class="step"><span class="n">4</span><h3>적용·재점검</h3><p>원장님·직원·제작사가 복붙합니다. 4주 후 재점검표로 전후를 기록합니다.</p></div>
+        <div class="step"><span class="n">3</span><h3>1단 24시간 · 2단 48시간 이내 납품</h3><p>1단은 진단 리포트를, 2단은 점검 리포트와 수정 파일 5종을 한 폴더(ZIP)로 드립니다.</p></div>
+        <div class="step"><span class="n">4</span><h3>적용·재점검</h3><p>2단은 원장님·직원·제작사가 복붙합니다. 4주 후 재점검표로 전후를 기록합니다.</p></div>
       </div>
     </div>
   </section>
@@ -748,19 +892,27 @@ Sitemap: https://www.example-dental.kr/sitemap.xml</pre>
         </details>
         <details>
           <summary>홈페이지가 없어도 되나요?</summary>
-          <div class="a"><p>네, 가능합니다. 홈페이지가 없으면 네이버 스마트플레이스·구글 비즈니스 프로필·병원DB(굿닥 등) 정리를 중심으로 진행하고, 홈페이지가 있으면 robots.txt·sitemap·Dentist JSON-LD·제작사 요청서까지 포함합니다.</p></div>
+          <div class="a"><p>네, 가능합니다. 홈페이지가 없으면 네이버 스마트플레이스·구글 비즈니스 프로필·병원DB(굿닥 등) 정리를 중심으로 진행하고, 홈페이지가 있으면 robots.txt·sitemap·Dentist JSON-LD·제작사 요청서까지 포함합니다(2단 기준, 1단은 홈페이지 유무와 관계없이 공개 정보를 점검합니다).</p></div>
         </details>
         <details>
           <summary>환자 정보나 내부 계정이 필요한가요?</summary>
           <div class="a"><p>아닙니다. 공개 페이지와 공개 데이터만 사용합니다. 환자 개인정보, 진료 차트, 비밀번호는 요구하지 않습니다.</p></div>
         </details>
         <details>
+          <summary>1단과 2단은 무엇이 다른가요?</summary>
+          <div class="a"><p><b>1단(99,000원)</b>은 ChatGPT·Claude·Perplexity 3종 실제 질의 노출 점검 리포트(지역·진료 키워드 5개 기준)와 4영역 22항목 체크리스트 + 우선순위 3줄 요약만 24시간 안에 드립니다.</p><p><b>2단(290,000원)</b>은 1단 전체에 <code class="inline">robots.txt</code>·<code class="inline">sitemap.xml</code>·<code class="inline">Dentist</code> JSON-LD 완성 파일, 홈페이지 제작사 복붙 수정 요청서, 네이버 스마트플레이스 30개 키워드·굿닥/심평원 체크리스트, 구글 비즈니스 프로필 공통 소개글·공개 Q&amp;A 10개 템플릿까지 더해 48시간 안에 드립니다.</p></div>
+        </details>
+        <details>
+          <summary>1단을 먼저 받고 2단으로 바꿀 수 있나요?</summary>
+          <div class="a"><p>네. 1단 납품 후 <b>14일 안에</b> 2단으로 업그레이드하시면 1단 결제액 99,000원을 전액 차감하고 <b>차액 191,000원만</b> 결제하시면 됩니다. 동일 치과 1곳 기준 1회 적용됩니다.</p></div>
+        </details>
+        <details>
           <summary>누가 실제로 적용하나요?</summary>
-          <div class="a"><p>파일 업로드·계정 설정은 원장님, 직원 또는 홈페이지 제작사가 실행합니다. 그대로 전달하면 끝나는 요청서와 체크리스트를 함께 드립니다. (로그인·결제 대행은 하지 않습니다.)</p></div>
+          <div class="a"><p>파일 업로드·계정 설정은 원장님, 직원 또는 홈페이지 제작사가 실행합니다. 그대로 전달하면 끝나는 요청서와 체크리스트를 함께 드립니다. (병원 계정 로그인 대행, 유료 광고 집행, 홈페이지 디자인·서버 직접 수정은 하지 않습니다.)</p></div>
         </details>
         <details>
           <summary>납품 후 수정과 환불은 어떻게 되나요?</summary>
-          <div class="a"><p>치환 오류나 오탈자는 1회 무료 수정해 드립니다. 결제 후 작업 착수 전에는 전액 환불 가능하며, 디지털 파일 특성상 납품 후에는 환불이 어렵습니다.</p></div>
+          <div class="a"><p><b>1단(진단 리포트)</b>은 수정 0회(리포트의 단순 오탈자만 수정), <b>2단(수정 패키지)</b>은 납품 후 7일 이내 1회 수정(문구·키워드 조정 한정)해 드립니다.</p><p>결제 후 작업 착수 전에는 전액 환불 가능하며, 디지털 파일 특성상 납품 후에는 환불이 어렵습니다.</p></div>
         </details>
         <details>
           <summary>의료광고법이 걱정됩니다.</summary>
@@ -774,29 +926,39 @@ Sitemap: https://www.example-dental.kr/sitemap.xml</pre>
   <section class="apply-section" id="apply">
     <div class="wrap apply-grid">
       <div>
-        <span class="eyebrow"><span class="dot"></span>신청 · 단일 상품</span>
+        <span class="eyebrow"><span class="dot"></span>신청 · 2단 구성 (99,000원 / 290,000원)</span>
         <h2>AI가 우리 치과를 빼먹는 구멍을,<br>이번 주에 메우세요</h2>
-        <p class="lead" style="color:#cfe5df">진단 리포트 1부 + 바로 붙여 넣는 수정 파일 5종. 1회 결제, 구독·추가 과금 없음. 결제는 신청·문의 접수 후 안내드립니다.</p>
+        <p class="lead" style="color:#cfe5df">1단 <b>99,000원 진단 리포트</b>로 먼저 확인하거나, 2단 <b>290,000원 진단 &amp; 수정 패키지</b>로 바로 수정 파일 5종을 받아보세요. 1회 결제, 구독·추가 과금 없음. 결제는 신청·문의 접수 후 안내드립니다.</p>
         <ul class="apply-list">
-          <li>AI 3종 노출 점검 리포트 · 22항목 체크리스트</li>
-          <li>robots.txt · sitemap.xml · Dentist JSON-LD 완성 파일</li>
+          <li><b>1단 99,000원</b> — AI 3종 노출 점검 리포트(키워드 5개) · 4영역 22항목 체크리스트 + 우선순위 3줄 · 24시간 내 · 수정 0회</li>
+          <li><b>2단 290,000원</b> — 1단 전체 + robots.txt · sitemap.xml · Dentist JSON-LD 완성 파일</li>
           <li>홈페이지 제작사 복붙 수정 요청서</li>
           <li>네이버 스마트플레이스 30개 키워드 &amp; 굿닥/심평원 체크리스트</li>
           <li>구글 비즈니스 프로필 공통 소개글 · 공개 Q&amp;A 10개 템플릿</li>
-          <li>4주 후 재점검 시트 + 1회 무료 수정</li>
+          <li>48시간 이내 납품 · 납품 후 7일 이내 1회 수정(문구·키워드 조정 한정) + 4주 후 재점검 시트</li>
+          <li>14일 내 2단 업그레이드 시 99,000원 전액 차감 (차액 191,000원)</li>
         </ul>
       </div>
 
       <div class="price-card">
-        <div class="label">치과 GEO·AI검색 진단 &amp; 수정 패키지</div>
-        <div class="amount">290,000원</div>
-        <div class="sub">1회성 · 구독 없음 · 48시간 이내 납품</div>
+        <div class="mini-tier">
+          <div class="label">1단 · STANDARD 진단 리포트</div>
+          <div class="amount">99,000원</div>
+          <div class="sub">24시간 이내 납품 · 수정 0회 (오탈자만)</div>
+        </div>
+        <div class="mini-tier">
+          <div class="label">2단 · DELUXE 수정 패키지 <span class="tier-badge-inline">추천</span></div>
+          <div class="amount">290,000원</div>
+          <div class="sub">48시간 이내 납품 · 수정 1회 (문구·키워드 조정)</div>
+        </div>
         <a class="btn btn-primary" href="#apply" data-apply>신청·문의 남기기 (결제 별도 안내)</a>
         <p id="apply-pending" hidden>신청·문의 링크가 아직 연결되지 않았습니다. 곧 열립니다.</p>
         <p class="fine">결제는 신청·문의 접수 후 별도 안내드립니다. 검색 순위·AI 추천·매출은 보장하지 않으며, 공개 데이터 기반의 실무 파일을 납품합니다. 환자 개인정보는 요구하지 않습니다.</p>
         <ul>
-          <li>신청·문의 접수 → 결제 안내 → 기본 정보 6줄 회신 → 48시간 납품</li>
-          <li>치환 오류·오탈자 1회 무료 수정</li>
+          <li>신청·문의 접수 → 상품(1단/2단) 안내 → 결제 안내 → 기본 정보 6줄 회신 → 24~48시간 납품</li>
+          <li>1단: 24시간 내 · 수정 0회(오탈자만)</li>
+          <li>2단: 48시간 내 · 납품 후 7일 이내 1회 수정(문구·키워드 조정)</li>
+          <li>14일 내 2단 업그레이드 시 99,000원 전액 차감 (차액 191,000원)</li>
           <li>작업 착수 전 전액 환불</li>
         </ul>
       </div>
@@ -807,16 +969,17 @@ Sitemap: https://www.example-dental.kr/sitemap.xml</pre>
 <footer class="site">
   <div class="wrap">
     <div class="foot-row">
-      <p><b>치과 GEO·AI검색 진단 &amp; 수정 패키지</b> · 현직 치과 원장이 직접 기획·점검한 공개 데이터 기반 실무 패키지</p>
+      <p><b>치과 GEO·AI검색 진단 &amp; 수정 패키지</b> · 현직 치과 원장이 직접 기획·점검한 공개 데이터 기반 실무 패키지 (1단 99,000원 진단 · 2단 290,000원 수정 패키지)</p>
       <p>문의: 신청·문의 폼으로 남겨 주세요</p>
     </div>
     <p>※ 검색 순위·AI 추천·예약·매출을 보장하지 않습니다 · 의료광고성 과장 표현(순위 단정·최상급·효과 단정) 미사용 · 환자 개인정보 미수집</p>
+    <p>※ 14일 내 업그레이드 99,000원 전액 차감은 동일 치과 1곳 기준 1회 적용됩니다 · 계정 반영 작업은 원장님 또는 기존 홈페이지 제작사가 직접 실행합니다.</p>
     <p>※ 본 페이지의 ‘A치과’ 사례는 상호·주소·연락처를 모두 비식별 처리한 예시입니다.</p>
   </div>
 </footer>
 
 <div class="mobile-cta" aria-label="모바일 신청 바">
-  <div class="p"><b>290,000원</b>1회성 · 48시간 납품</div>
+  <div class="p"><b>99,000원~</b>1단 진단 24h · 2단 패키지 48h</div>
   <a class="btn btn-primary" href="#apply" data-apply>신청·문의</a>
 </div>
 
@@ -854,14 +1017,26 @@ Sitemap: https://www.example-dental.kr/sitemap.xml</pre>
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "치과 GEO·AI검색 진단 & 수정 패키지",
-  "description": "네이버 리뷰가 많아도 AI가 치과를 빼먹는 4가지 공개 정보 누락을 점검하고, robots.txt·sitemap.xml·Dentist JSON-LD·홈페이지 제작사 수정 요청서·네이버 스마트플레이스 30개 키워드·구글 비즈니스 프로필 키트를 48시간 안에 납품하는 1회성 패키지.",
-  "offers": {
-    "@type": "Offer",
-    "price": "290000",
-    "priceCurrency": "KRW",
-    "availability": "https://schema.org/InStock"
-  }
+  "name": "치과 GEO·AI검색 2단 패키지 (진단 리포트 · 수정 패키지)",
+  "description": "ChatGPT·Claude·Perplexity 3종 노출 점검과 4영역 22항목 체크리스트를 24시간 안에 받는 99,000원 진단 리포트와, robots.txt·sitemap.xml·Dentist JSON-LD·홈페이지 제작사 수정 요청서·네이버 스마트플레이스 30개 키워드·구글 비즈니스 프로필 키트까지 48시간 안에 받는 290,000원 수정 패키지. 1단 납품 후 14일 내 2단 업그레이드 시 99,000원 전액 차감. 검색 노출·예약·매출은 보장하지 않습니다.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "1단 STANDARD — 치과 AI검색 노출 진단 리포트",
+      "description": "ChatGPT·Claude·Perplexity 3종 실제 질의 노출 점검 리포트(지역·진료 키워드 5개 기준) + 4영역 22항목 체크리스트·우선순위 3줄 요약. 24시간 내 납품, 수정 0회.",
+      "price": "99000",
+      "priceCurrency": "KRW",
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "2단 DELUXE — 치과 GEO·AI검색 진단 & 수정 패키지",
+      "description": "1단 전체 + robots.txt·sitemap.xml·Dentist JSON-LD 완성 파일, 홈페이지 제작사 복붙 수정 요청서, 네이버 스마트플레이스 30개 키워드·굿닥/심평원 체크리스트, 구글 비즈니스 프로필 공통 소개글·공개 Q&A 10개 템플릿. 48시간 내 납품, 수정 1회.",
+      "price": "290000",
+      "priceCurrency": "KRW",
+      "availability": "https://schema.org/InStock"
+    }
+  ]
 }
 </script>
 </body>
